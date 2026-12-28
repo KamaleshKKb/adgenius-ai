@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AdGenius AI - Product Marketing Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:#f8fafc;
+font-family:Arial,sans-serif}
+header{padding:20px 6%;display:flex;
+justify-content:space-between;align-items:center;
+border-bottom:1px solid #26304a}
+.logo{font-size:23px;font-weight:800;color:#a99aff}
+.tag{font-size:12px;color:#a5b4fc}
+main{max-width:1000px;margin:45px auto;padding:20px}
+h1{font-size:clamp(32px,6vw,52px);margin-bottom:12px}
+p{color:#aab4ca;line-height:1.7}
+.panel{background:#151d32;border:1px solid #303b57;
+border-radius:18px;padding:24px;margin-top:28px}
+.upload{border:2px dashed #59658a;border-radius:14px;
+padding:30px;text-align:center;margin-top:15px}
+input{max-width:100%;margin:15px auto}
+.preview{max-width:100%;max-height:280px;
+display:none;margin:20px auto;border-radius:12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);
+gap:15px;margin-top:22px}
+.item{background:#151d32;border:1px solid #303b57;
+padding:20px;border-radius:14px}
+button{background:#7965ee;color:white;border:0;
+padding:14px 22px;border-radius:10px;
+font-weight:bold;margin-top:15px}
+footer{text-align:center;color:#77829b;padding:35px}
+@media(max-width:600px){
+main{margin:20px auto}.grid{grid-template-columns:1fr}
+.panel{padding:17px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">✦ AdGenius AI</div>
+  <div class="tag">PRODUCT MARKETING STUDIO</div>
+</header>
+<main>
+  <div class="tag">YOUR AI CREATIVE WORKSPACE</div>
+  <h1>Create stunning product ads with AI.</h1>
+  <p>Upload your product photo and prepare for
+  professional marketing images, videos and ad copy.</p>
+
+  <section class="panel">
+    <h2>Product Studio</h2>
+    <p>Start with your original product image.</p>
+    <div class="upload">
+      <div style="font-size:38px">＋</div>
+      <strong>Upload Product Image</strong>
+      <p>PNG, JPG or WEBP</p>
+      <input type="file" id="photo"
+      accept="image/png,image/jpeg,image/webp">
+      <img id="preview" class="preview" alt="Product preview">
+    </div>
+    <button onclick="showMessage()">Start Creating</button>
+    <p id="status" aria-live="polite"></p>
+  </section>
+
+  <h2 style="margin-top:35px">Creative Studio</h2>
+  <div class="grid">
+    <div class="item">
+      <h3>▧ AI Image Studio</h3>
+      <p>Explore five marketing image styles.</p>
+      <div class="tag">COMING SOON</div>
+    </div>
+    <div class="item">
+      <h3>▶ AI Video Studio</h3>
+      <p>Plan engaging 30-second product ads.</p>
+      <div class="tag">COMING SOON</div>
+    </div>
+    <div class="item">
+      <h3>♫ My Voice Studio</h3>
+      <p>Prepare your own voiceover.</p>
+      <div class="tag">COMING SOON</div>
+    </div>
+    <div class="item">
+      <h3>✎ Ad Copy Studio</h3>
+      <p>Prepare marketing headlines and captions.</p>
+      <div class="tag">COMING SOON</div>
+    </div>
+  </div>
+</main>
+<footer>AdGenius AI © 2026 · Product Marketing Studio</footer>
+<script>
+const photo=document.getElementById("photo");
+const preview=document.getElementById("preview");
+photo.addEventListener("change",()=>{
+  const file=photo.files[0];
+  if(!file)return;
+  preview.src=URL.createObjectURL(file);
+  preview.style.display="block";
+  document.getElementById("status").textContent=
+  "Image preview loaded successfully.";
+});
+function showMessage(){
+  document.getElementById("status").textContent=
+  photo.files.length
+  ?"Image selected. AI generation will be connected in a later phase."
+  :"Please select a product image first.";
+}
+</script>
+</body>
+</html>
