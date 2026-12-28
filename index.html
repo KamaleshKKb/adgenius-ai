@@ -2,109 +2,371 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AdGenius AI - Product Marketing Studio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>AdGenius AI - Product Studio</title>
 <style>
+:root{
+ --bg:#0b1020;--panel:#151e33;--line:#2b3854;
+ --text:#f8fafc;--muted:#a5b2ca;
+ --purple:#8b78ff;--cyan:#53d9dc;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#0b1020;color:#f8fafc;
-font-family:Arial,sans-serif}
-header{padding:20px 6%;display:flex;
-justify-content:space-between;align-items:center;
-border-bottom:1px solid #26304a}
-.logo{font-size:23px;font-weight:800;color:#a99aff}
-.tag{font-size:12px;color:#a5b4fc}
-main{max-width:1000px;margin:45px auto;padding:20px}
-h1{font-size:clamp(32px,6vw,52px);margin-bottom:12px}
-p{color:#aab4ca;line-height:1.7}
-.panel{background:#151d32;border:1px solid #303b57;
-border-radius:18px;padding:24px;margin-top:28px}
-.upload{border:2px dashed #59658a;border-radius:14px;
-padding:30px;text-align:center;margin-top:15px}
-input{max-width:100%;margin:15px auto}
-.preview{max-width:100%;max-height:280px;
-display:none;margin:20px auto;border-radius:12px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);
-gap:15px;margin-top:22px}
-.item{background:#151d32;border:1px solid #303b57;
-padding:20px;border-radius:14px}
-button{background:#7965ee;color:white;border:0;
-padding:14px 22px;border-radius:10px;
-font-weight:bold;margin-top:15px}
-footer{text-align:center;color:#77829b;padding:35px}
-@media(max-width:600px){
-main{margin:20px auto}.grid{grid-template-columns:1fr}
-.panel{padding:17px}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:17px 5%;border-bottom:1px solid var(--line);
+ display:flex;justify-content:space-between;
+ align-items:center;gap:12px;
+ position:sticky;top:0;background:#0b1020;
+ z-index:5;
+}
+.logo{font-size:22px;font-weight:800;color:#a99aff}
+.version{font-size:11px;color:var(--cyan)}
+.container{max-width:1100px;margin:auto;padding:28px 18px}
+.hero{margin:20px 0 30px}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:2px}
+h1{font-size:clamp(30px,6vw,46px);margin:12px 0}
+h2{font-size:21px}
+p{color:var(--muted);line-height:1.6}
+.card{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:17px;padding:21px;margin-bottom:20px;
+}
+.upload{
+ border:2px dashed #58658a;border-radius:14px;
+ padding:25px 12px;text-align:center;
+ background:#10182a;
+}
+.upload-icon{font-size:38px}
+input[type=file]{max-width:100%;margin:15px 0}
+.preview-wrap{
+ margin-top:18px;text-align:center;
+}
+.preview{
+ max-width:100%;max-height:330px;
+ object-fit:contain;border-radius:12px;
+ display:none;margin:auto;
+}
+.grid{
+ display:grid;grid-template-columns:repeat(5,1fr);
+ gap:10px;
+}
+.style{
+ border:1px solid var(--line);border-radius:12px;
+ padding:13px 8px;text-align:center;
+ background:#10182a;color:white;
+ cursor:pointer;min-height:92px;
+}
+.style.active{
+ border:2px solid var(--purple);
+ background:#27234a;
+}
+.style .emoji{font-size:25px;display:block;margin-bottom:8px}
+.style small{color:var(--muted)}
+.fields{
+ display:grid;grid-template-columns:1fr 1fr;gap:14px;
+}
+label{display:block;font-size:13px;margin-bottom:8px;color:#dce3f4}
+select,textarea{
+ width:100%;background:#0e1729;color:white;
+ border:1px solid var(--line);border-radius:9px;
+ padding:12px;font:inherit;
+}
+textarea{min-height:100px;resize:vertical}
+button{
+ border:0;border-radius:10px;padding:13px 18px;
+ background:var(--purple);color:white;
+ font-weight:700;font-size:14px;cursor:pointer;
+}
+button.secondary{background:#26334e}
+button:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.notice{
+ border:1px solid #6256a0;background:#211d3d;
+ color:#d9d2ff;padding:14px;border-radius:11px;
+ font-size:13px;line-height:1.6;margin-top:17px;
+}
+.status{font-size:13px;color:var(--cyan);margin-top:12px}
+.features{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:12px;
+}
+.feature{
+ background:#10182a;border:1px solid var(--line);
+ border-radius:12px;padding:17px;
+}
+footer{
+ text-align:center;padding:28px 15px;
+ color:#8490aa;border-top:1px solid var(--line);
+ font-size:12px;
+}
+@media(max-width:700px){
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .fields{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
+
 <header>
-  <div class="logo">✦ AdGenius AI</div>
-  <div class="tag">PRODUCT MARKETING STUDIO</div>
+ <div class="logo">✦ AdGenius AI</div>
+ <div class="version">PRODUCT STUDIO · V0.2</div>
 </header>
-<main>
-  <div class="tag">YOUR AI CREATIVE WORKSPACE</div>
-  <h1>Create stunning product ads with AI.</h1>
-  <p>Upload your product photo and prepare for
-  professional marketing images, videos and ad copy.</p>
 
-  <section class="panel">
-    <h2>Product Studio</h2>
-    <p>Start with your original product image.</p>
-    <div class="upload">
-      <div style="font-size:38px">＋</div>
-      <strong>Upload Product Image</strong>
-      <p>PNG, JPG or WEBP</p>
-      <input type="file" id="photo"
-      accept="image/png,image/jpeg,image/webp">
-      <img id="preview" class="preview" alt="Product preview">
-    </div>
-    <button onclick="showMessage()">Start Creating</button>
-    <p id="status" aria-live="polite"></p>
-  </section>
+<main class="container">
+ <section class="hero">
+  <div class="eyebrow">AI CREATIVE WORKSPACE</div>
+  <h1>Turn Products Into<br>
+  <span style="color:#a99aff">Amazing Ads.</span></h1>
+  <p>Upload your product image and prepare
+  professional marketing creatives.</p>
+ </section>
 
-  <h2 style="margin-top:35px">Creative Studio</h2>
-  <div class="grid">
-    <div class="item">
-      <h3>▧ AI Image Studio</h3>
-      <p>Explore five marketing image styles.</p>
-      <div class="tag">COMING SOON</div>
-    </div>
-    <div class="item">
-      <h3>▶ AI Video Studio</h3>
-      <p>Plan engaging 30-second product ads.</p>
-      <div class="tag">COMING SOON</div>
-    </div>
-    <div class="item">
-      <h3>♫ My Voice Studio</h3>
-      <p>Prepare your own voiceover.</p>
-      <div class="tag">COMING SOON</div>
-    </div>
-    <div class="item">
-      <h3>✎ Ad Copy Studio</h3>
-      <p>Prepare marketing headlines and captions.</p>
-      <div class="tag">COMING SOON</div>
-    </div>
+ <section class="card">
+  <h2>01 · Upload Product</h2>
+  <p>Select your original product photograph.</p>
+  <div class="upload">
+   <div class="upload-icon">▧</div>
+   <strong>Choose Product Image</strong>
+   <p>PNG, JPG or WEBP</p>
+   <input id="photo" type="file"
+    accept="image/png,image/jpeg,image/webp">
+   <div class="preview-wrap">
+    <img id="preview" class="preview"
+     alt="Uploaded product preview">
+   </div>
   </div>
+  <div class="actions">
+   <button class="secondary" id="removeBtn">
+    Remove Image
+   </button>
+   <button class="secondary" id="downloadBtn" disabled>
+    Download Original Image
+   </button>
+  </div>
+  <div id="uploadStatus" class="status" aria-live="polite">
+   No image selected.
+  </div>
+ </section>
+
+ <section class="card">
+  <h2>02 · Choose Marketing Style</h2>
+  <p>Select the visual direction for your advertisement.</p>
+  <div class="grid" id="styles">
+   <button class="style active" data-style="Luxury">
+    <span class="emoji">💎</span>
+    Luxury
+    <small>Premium look</small>
+   </button>
+   <button class="style" data-style="Minimal">
+    <span class="emoji">◻️</span>
+    Minimal
+    <small>Clean design</small>
+   </button>
+   <button class="style" data-style="Nature">
+    <span class="emoji">🌿</span>
+    Nature
+    <small>Organic look</small>
+   </button>
+   <button class="style" data-style="Promotional">
+    <span class="emoji">🏷️</span>
+    Promotional
+    <small>Offer style</small>
+   </button>
+   <button class="style" data-style="Lifestyle">
+    <span class="emoji">🏡</span>
+    Lifestyle
+    <small>Real-life scene</small>
+   </button>
+  </div>
+  <p>Selected style: <strong id="selectedStyle">Luxury</strong></p>
+ </section>
+
+ <section class="card">
+  <h2>03 · Image Settings</h2>
+  <div class="fields">
+   <div>
+    <label for="resolution">Image Resolution</label>
+    <select id="resolution">
+     <option value="512x512">512 × 512</option>
+     <option value="768x768">768 × 768</option>
+     <option value="1024x1024">1024 × 1024</option>
+    </select>
+   </div>
+   <div>
+    <label for="ratio">Aspect Ratio</label>
+    <select id="ratio">
+     <option value="1:1">1:1 Square</option>
+     <option value="4:5">4:5 Portrait</option>
+     <option value="16:9">16:9 Landscape</option>
+     <option value="9:16">9:16 Story / Reel</option>
+    </select>
+   </div>
+   <div>
+    <label for="count">Number of Variations</label>
+    <select id="count">
+     <option value="1">1 Image</option>
+     <option value="2">2 Images</option>
+     <option value="3">3 Images</option>
+     <option value="5" selected>5 Images</option>
+    </select>
+   </div>
+   <div>
+    <label for="platform">Marketing Platform</label>
+    <select id="platform">
+     <option>Facebook / Instagram</option>
+     <option>Website / E-commerce</option>
+     <option>TikTok</option>
+     <option>Google Ads</option>
+    </select>
+   </div>
+  </div>
+ </section>
+
+ <section class="card">
+  <h2>04 · Custom Instructions</h2>
+  <label for="prompt">Describe your desired advertisement</label>
+  <textarea id="prompt"
+   placeholder="Example: Create a premium product advertisement with elegant lighting and a beautiful studio background."></textarea>
+  <div class="notice">
+   <strong>Product Preservation</strong><br>
+   The planned AI pipeline will aim to preserve
+   the original product shape, packaging, logo
+   and label while changing the background.
+  </div>
+  <div class="actions">
+   <button id="generateBtn">✦ Prepare AI Generation</button>
+   <button class="secondary" id="resetBtn">Reset Settings</button>
+  </div>
+  <div id="generationStatus" class="status"
+   aria-live="polite"></div>
+ </section>
+
+ <section class="card">
+  <h2>05 · Creative Tools</h2>
+  <div class="features">
+   <div class="feature">
+    <h3>▧ AI Image Studio</h3>
+    <p>Product marketing images</p>
+   </div>
+   <div class="feature">
+    <h3>▶ AI Video Studio</h3>
+    <p>30-second product videos</p>
+   </div>
+   <div class="feature">
+    <h3>♫ My Voice Studio</h3>
+    <p>Personal voiceovers</p>
+   </div>
+   <div class="feature">
+    <h3>✎ Ad Copy Studio</h3>
+    <p>Marketing captions and headlines</p>
+   </div>
+  </div>
+ </section>
 </main>
-<footer>AdGenius AI © 2026 · Product Marketing Studio</footer>
+
+<footer>
+ AdGenius AI · Product Marketing Studio<br>
+ © 2026 All Rights Reserved
+</footer>
+
 <script>
 const photo=document.getElementById("photo");
 const preview=document.getElementById("preview");
+const uploadStatus=document.getElementById("uploadStatus");
+const downloadBtn=document.getElementById("downloadBtn");
+let currentFile=null;
+let imageURL=null;
+let selectedStyle="Luxury";
+
 photo.addEventListener("change",()=>{
-  const file=photo.files[0];
-  if(!file)return;
-  preview.src=URL.createObjectURL(file);
-  preview.style.display="block";
-  document.getElementById("status").textContent=
-  "Image preview loaded successfully.";
+ const file=photo.files[0];
+ if(!file)return;
+
+ if(!["image/png","image/jpeg","image/webp"].includes(file.type)){
+  uploadStatus.textContent="Please choose a PNG, JPG or WEBP image.";
+  photo.value="";
+  return;
+ }
+
+ if(file.size>10*1024*1024){
+  uploadStatus.textContent="Image must be smaller than 10 MB.";
+  photo.value="";
+  return;
+ }
+
+ if(imageURL)URL.revokeObjectURL(imageURL);
+ currentFile=file;
+ imageURL=URL.createObjectURL(file);
+ preview.src=imageURL;
+ preview.style.display="block";
+ downloadBtn.disabled=false;
+ uploadStatus.textContent="Image uploaded: "+file.name;
 });
-function showMessage(){
-  document.getElementById("status").textContent=
-  photo.files.length
-  ?"Image selected. AI generation will be connected in a later phase."
-  :"Please select a product image first.";
-}
+
+document.querySelectorAll(".style").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll(".style").forEach(item=>{
+   item.classList.remove("active");
+  });
+  button.classList.add("active");
+  selectedStyle=button.dataset.style;
+  document.getElementById("selectedStyle").textContent=selectedStyle;
+ });
+});
+
+downloadBtn.addEventListener("click",()=>{
+ if(!currentFile)return;
+ const link=document.createElement("a");
+ link.href=imageURL;
+ link.download=currentFile.name;
+ link.click();
+});
+
+document.getElementById("removeBtn").addEventListener("click",()=>{
+ if(imageURL)URL.revokeObjectURL(imageURL);
+ imageURL=null;
+ currentFile=null;
+ photo.value="";
+ preview.removeAttribute("src");
+ preview.style.display="none";
+ downloadBtn.disabled=true;
+ uploadStatus.textContent="Image removed.";
+});
+
+document.getElementById("generateBtn").addEventListener("click",()=>{
+ const status=document.getElementById("generationStatus");
+ if(!currentFile){
+  status.textContent="Please upload a product image first.";
+  return;
+ }
+ const settings={
+  style:selectedStyle,
+  resolution:document.getElementById("resolution").value,
+  ratio:document.getElementById("ratio").value,
+  count:document.getElementById("count").value,
+  platform:document.getElementById("platform").value,
+  prompt:document.getElementById("prompt").value
+ };
+ status.textContent=
+ "Settings prepared for "+settings.count+
+ " image variation(s) in "+settings.style+
+ " style. AI generation is not connected yet.";
+ console.log("AdGenius generation settings:",settings);
+});
+
+document.getElementById("resetBtn").addEventListener("click",()=>{
+ document.getElementById("resolution").value="512x512";
+ document.getElementById("ratio").value="1:1";
+ document.getElementById("count").value="5";
+ document.getElementById("platform").selectedIndex=0;
+ document.getElementById("prompt").value="";
+ document.querySelector('[data-style="Luxury"]').click();
+ document.getElementById("generationStatus").textContent=
+ "Settings reset successfully.";
+});
 </script>
 </body>
 </html>
